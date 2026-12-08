@@ -35,7 +35,7 @@ homepage:           danielchapin.dev
 license:            MIT
 
 -- The file containing the license text.
-license-file:       LICENSE
+license-file:       ../LICENSE
 
 -- The package author(s).
 author:             Daniel Chapin
