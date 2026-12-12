@@ -1,0 +1,21 @@
+# Local dev overrides. Use with:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml --env-file .env.dev up --build
+
+services:
+  traefik:
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=proxy
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --entrypoints.websecure.http.tls=true
+      # Dashboard at http://localhost:8080 (dev only, never in production)
+      - --api.insecure=true
+      - --log.level=DEBUG
+      - --accesslog=true
+    ports:
+      - "8080:8080"
+
